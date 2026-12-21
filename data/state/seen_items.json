@@ -1382,51 +1382,101 @@
   "item_9f2ee3a072ab": {
     "item_id": "item_9f2ee3a072ab",
     "canonical_url": "https://openai.com/index/is-insurance-the-answer",
-    "content_fingerprint": "d6e09fb89f9a45318afc97b04afd407abec987eee963348cb78be45102f6e5ea",
+    "content_fingerprint": "75b000abdbe9a182f0e42d07ed9e53bd27c9374db6c0937d497fbcfaa1691c9e",
     "title": "Is insurance the answer?",
     "source": "company_blogs",
     "first_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "last_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "seen_count": 1
+    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
+    "seen_count": 2
   },
   "item_2e1551efe421": {
     "item_id": "item_2e1551efe421",
     "canonical_url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
-    "content_fingerprint": "98df101686eeb17bdeb87cb94f3f0b2d679babb8cfb2ca87f21680193ab7d2ea",
+    "content_fingerprint": "19cde32c96614d9d466892b6673c40d8ec24f9240e301957a3f424ee5e84d442",
     "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
     "source": "company_blogs",
     "first_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "last_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "seen_count": 1
+    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
+    "seen_count": 2
   },
   "item_aecad1e813d1": {
     "item_id": "item_aecad1e813d1",
     "canonical_url": "https://openai.com/index/introducing-gpt-6-3-astra",
-    "content_fingerprint": "a77ff0f4857332f28c382ca319113f2b0a5b30f777eca255da54af2e3157c4ff",
+    "content_fingerprint": "f58f2ac41af25c3e9eba589ca91d6b697652610c317467bed42b8d460612085e",
     "title": "Introducing GPT‑6.3 Astra",
     "source": "company_blogs",
     "first_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "last_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "seen_count": 1
+    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
+    "seen_count": 2
   },
   "item_3ee1fd4aa354": {
     "item_id": "item_3ee1fd4aa354",
     "canonical_url": "https://openai.com/index/mazda-openai-automotive-design-astra",
-    "content_fingerprint": "f31689a934545c28b34f2247aecf3c649cff51989f6f9e153fd8a7bf28989f45",
+    "content_fingerprint": "eed9665eada603b0f7ca4096f96b67269a7a90e5669e2388122fde8a61b32ffc",
     "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
     "source": "company_blogs",
     "first_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "last_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "seen_count": 1
+    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
+    "seen_count": 2
   },
   "item_fbd388d5079c": {
     "item_id": "item_fbd388d5079c",
     "canonical_url": "https://openai.com/index/millennium-expands-openai-access",
-    "content_fingerprint": "20d9e7b1706e1c9f423c6c287b2c7013df6898cca457998bbeed23f5b861402e",
+    "content_fingerprint": "c1aa3baa6ccd586dbc095128487dec5108c36c67562a6963875db15e05c48a29",
     "title": "Millennium expands access to OpenAI models and expertise",
     "source": "company_blogs",
     "first_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "last_seen_at": "2026-12-15T04:16:35.208705+00:00",
+    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
+    "seen_count": 2
+  },
+  "item_c8a54307b0ba": {
+    "item_id": "item_c8a54307b0ba",
+    "canonical_url": "https://openai.com/index/gpt-ada-physics",
+    "content_fingerprint": "a3834314875735bf430179d16f13fc051a2c610e46305790665571da8625c5fc",
+    "title": "GPT-Ada helps physicists make progress on decades-old problems",
+    "source": "company_blogs",
+    "first_seen_at": "2026-12-21T17:25:43.745495+00:00",
+    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
+    "seen_count": 1
+  },
+  "item_20f0c07c5846": {
+    "item_id": "item_20f0c07c5846",
+    "canonical_url": "https://openai.com/index/human-oversight-of-ai-research",
+    "content_fingerprint": "a96ac8822bd8c1b53a49774187bd1b837a08c7907ecf56616f2e629efebbd604",
+    "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+    "source": "company_blogs",
+    "first_seen_at": "2026-12-21T17:25:43.745495+00:00",
+    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
+    "seen_count": 1
+  },
+  "item_4c0e2170585a": {
+    "item_id": "item_4c0e2170585a",
+    "canonical_url": "https://openai.com/index/faster-inference-with-etched",
+    "content_fingerprint": "0402de684488dc6629115791a088a27b2f6c4c4352be0770ebbc3ca2ab855dd8",
+    "title": "From better models to faster inference with Etched",
+    "source": "company_blogs",
+    "first_seen_at": "2026-12-21T17:25:43.745495+00:00",
+    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
+    "seen_count": 1
+  },
+  "item_b42368bdec4b": {
+    "item_id": "item_b42368bdec4b",
+    "canonical_url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+    "content_fingerprint": "b057cf9df8df43be33d9b05f2f48fb06842fa251024598e93533d74f0843ab61",
+    "title": "How Deutsche Telekom turns conversation into connection",
+    "source": "company_blogs",
+    "first_seen_at": "2026-12-21T17:25:43.745495+00:00",
+    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
+    "seen_count": 1
+  },
+  "item_f137fac43fc5": {
+    "item_id": "item_f137fac43fc5",
+    "canonical_url": "https://openai.com/index/enterprise-ai-in-2027",
+    "content_fingerprint": "818bafb8a381d5812fb48c193cf0f22356b786bd793684e961761f5af25a0f26",
+    "title": "AI use is accelerating. So is the gap between companies.",
+    "source": "company_blogs",
+    "first_seen_at": "2026-12-21T17:25:43.745495+00:00",
+    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
     "seen_count": 1
   }
 }
