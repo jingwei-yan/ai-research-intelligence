@@ -31,29 +31,24 @@ def _connector_factories() -> dict[str, ConnectorFactory]:
     }
 
 
+def connector_for(source: SourceConfig, *, days: int | None = None) -> BaseConnector:
+    """Build a requested source, even if it is excluded from automatic batches."""
+    factory = _connector_factories().get(source.id)
+    if factory is None:
+        raise ConfigLoadError(f"Unknown enabled source: {source.id}")
+    if days is not None:
+        # Devpost lists upcoming deadlines. Other feeds look back in time.
+        field = "days_ahead" if source.id == "devpost" else "freshness_days"
+        source = source.model_copy(update={field: days})
+    return factory(source)
+
+
 def enabled_connectors(
     source_configs: list[SourceConfig],
     *,
     days: int | None = None,
 ) -> list[BaseConnector]:
-    connectors: list[BaseConnector] = []
-    factories = _connector_factories()
-    for source_config in source_configs:
-        if not source_config.enabled:
-            continue
-        factory = factories.get(source_config.id)
-        if factory is None:
-            raise ConfigLoadError(f"Unknown enabled source: {source_config.id}")
-        effective_config = source_config
-        if days is not None:
-            if source_config.id == "devpost":
-                effective_config = source_config.model_copy(update={"days_ahead": days})
-            else:
-                effective_config = source_config.model_copy(
-                    update={"freshness_days": days}
-                )
-        connectors.append(factory(effective_config))
-    return connectors
+    return [connector_for(s, days=days) for s in source_configs if s.enabled]
 
 
 def fetch_batch(
