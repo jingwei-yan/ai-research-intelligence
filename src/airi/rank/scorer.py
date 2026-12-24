@@ -32,19 +32,26 @@ class ItemScorer:
         self.weights = resolve_scoring_weights(scoring_config, ranking_profile)
         self.profile_interests = _profile_interests(profile_config)
 
-    def score(self, item: IntelligenceItem) -> ScoreBundle:
+    def score(
+        self,
+        item: IntelligenceItem,
+        *,
+        novelty_score: float | None = None,
+        momentum_score: float | None = None,
+    ) -> ScoreBundle:
         breakdowns: list[ScoreBreakdown] = []
         topic_relevance = self._topic_relevance(item, breakdowns)
         quality = self._quality(item, breakdowns)
         freshness = self._freshness(item, breakdowns)
         popularity = self._popularity(item, breakdowns)
-        novelty = self._novelty(item, breakdowns)
-        momentum = self._placeholder(
-            item,
-            breakdowns,
-            "momentum",
-            "趋势引擎尚未参与该条目评分，动量分暂为 0。",
+        novelty = self._novelty(item, breakdowns, novelty_score)
+        momentum = _clamp(momentum_score or 0.0)
+        reason = (
+            "按有历史基数的主题中最大正增长率计分，翻倍封顶。"
+            if momentum_score is not None
+            else "趋势引擎尚未参与该条目评分，动量分暂为 0。"
         )
+        breakdowns.append(_breakdown(item, "momentum", momentum, reason))
         personal_relevance = self._personal_relevance(item, breakdowns)
         cross_source_correlation = self._placeholder(
             item,
@@ -73,6 +80,7 @@ class ItemScorer:
             )
         )
         return ScoreBundle(
+            weights=self.weights,
             topic_relevance=topic_relevance,
             quality=quality,
             freshness=freshness,
@@ -136,8 +144,7 @@ class ItemScorer:
                 score += 0.1
             reasons.append("包含 GitHub repository metadata")
         elif (
-            item.item_type == ItemType.DISCUSSION
-            and item.signals.community is not None
+            item.item_type == ItemType.DISCUSSION and item.signals.community is not None
         ):
             score += min(0.35, (item.signals.community.hn_score or 0) / 500)
             score += min(0.15, (item.signals.community.hn_comments or 0) / 300)
@@ -152,8 +159,7 @@ class ItemScorer:
                 score += 0.15
             reasons.append("官方公司 / 实验室动态")
         elif (
-            item.item_type == ItemType.HACKATHON
-            and item.signals.hackathon is not None
+            item.item_type == ItemType.HACKATHON and item.signals.hackathon is not None
         ):
             if item.signals.hackathon.deadline_at is not None:
                 score += 0.2
@@ -225,17 +231,17 @@ class ItemScorer:
         self,
         item: IntelligenceItem,
         breakdowns: list[ScoreBreakdown],
+        score: float | None,
     ) -> float:
-        score = item.scores.novelty if item.scores is not None else 1.0
+        if score is None:
+            score = item.scores.novelty if item.scores is not None else 1.0
         score = _clamp(score)
-        breakdowns.append(
-            _breakdown(
-                item,
-                "novelty",
-                score,
-                "该条目暂无历史记录，按新条目处理。",
-            )
-        )
+        reason = "该条目暂无历史记录，按新条目处理。"
+        if score == 0:
+            reason = "历史记录中已出现相同的条目 ID 或链接。"
+        elif score < 1:
+            reason = "历史记录中存在相似内容，新颖性得分已降低。"
+        breakdowns.append(_breakdown(item, "novelty", score, reason))
         return score
 
     def _personal_relevance(

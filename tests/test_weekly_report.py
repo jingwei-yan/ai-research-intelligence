@@ -35,18 +35,13 @@ def test_weekly_report_contains_required_sections(tmp_path) -> None:  # type: ig
         generated_at=datetime(2026, 5, 27, tzinfo=timezone.utc)
     ).generate(items, trends, correlations, links)
 
-    assert "# AI 技术情报周报 - 2026-05-27" in report
-    for section in [
-        "执行摘要",
-        "本周高价值条目",
-        "论文",
-        "GitHub / DevTools 项目",
-        "新兴趋势",
-        "跨源信号",
-        "Paper-Repo 关联",
-        "建议行动",
-    ]:
-        assert f"## {section}" in report
+    assert "# AI 技术情报周报 · 2026-05-27" in report
+    assert "## 本周先读" in report
+    assert "## 主题分布" in report
+    assert "## 数据与依据" in report
+    assert "## 活动与机会" not in report
+    assert "### 01" in report and "### 02" in report
+    assert "分数=" not in report.split("<details>")[0]
 
 
 def test_weekly_report_is_deterministic(tmp_path) -> None:  # type: ignore[no-untyped-def]
@@ -76,9 +71,11 @@ def test_weekly_report_includes_top_ranked_items_and_evidence(tmp_path) -> None:
         generated_at=datetime(2026, 5, 27, tzinfo=timezone.utc)
     ).generate(items, trends, [], [])
 
-    assert "1. 分数=" in report
-    assert "证据：" in report
-    assert "`p1`" in report or "`p2`" in report
+    from airi.eval.metrics import evidence_coverage_for_report
+
+    assert "趋势证据" in report
+    assert "[来源 1]" in report
+    assert evidence_coverage_for_report(report) == 1.0
 
 
 def test_weekly_report_uses_chinese_score_reasons(tmp_path) -> None:  # type: ignore[no-untyped-def]
@@ -90,7 +87,8 @@ def test_weekly_report_uses_chinese_score_reasons(tmp_path) -> None:  # type: ig
         generated_at=datetime(2026, 5, 27, tzinfo=timezone.utc)
     ).generate(items, trends, [], [])
 
-    assert "该条目暂无历史记录，按新条目处理。" in report
+    assert "距今约 0.0 天。（贡献 0.100 分）" in report
+    assert "该条目暂无历史记录，按新条目处理。" not in report
     for english_reason in [
         "Existing novelty score",
         "No strong popularity signal",
@@ -98,3 +96,17 @@ def test_weekly_report_uses_chinese_score_reasons(tmp_path) -> None:  # type: ig
         "Profile interest matches",
     ]:
         assert english_reason not in report
+
+
+def test_main_list_has_no_duplicates_or_empty_sections() -> None:
+    items = [
+        make_item(item_id=str(i), title=f"Paper {i}", url=f"https://example.com/{i}")
+        for i in range(6)
+    ]
+    report = WeeklyReportGenerator().generate(items, None, [], [])
+    assert "## 先读这三条" in report
+    assert report.count("### 0") == 3
+    assert "## 论文 · 3" in report
+    assert "## 社区讨论" not in report
+    for item in items:
+        assert report.count(item.url) == 1

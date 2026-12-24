@@ -5,8 +5,8 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from airi.intelligence.matching import contains_term, normalize_field
 from airi.models import ExtractionMetadata, ExtractionMethod, IntelligenceItem
-from airi.normalize import normalize_for_matching
 
 
 class TopicExtractionResult(BaseModel):
@@ -33,16 +33,16 @@ class TopicExtractor:
         for topic_id, keywords in self.primary_topics.items():
             score = 0.0
             for keyword in keywords:
-                normalized_keyword = normalize_for_matching(keyword)
+                normalized_keyword = normalize_field(keyword)
                 if not normalized_keyword:
                     continue
-                if normalized_keyword in fields["title"]:
+                if contains_term(fields["title"], normalized_keyword):
                     score += 0.5
                     matched_keywords.append(keyword)
-                if normalized_keyword in fields["abstract"]:
+                if contains_term(fields["abstract"], normalized_keyword):
                     score += 0.3
                     matched_keywords.append(keyword)
-                if normalized_keyword in fields["keywords"]:
+                if contains_term(fields["keywords"], normalized_keyword):
                     score += 0.2
                     matched_keywords.append(keyword)
             if score > 0:
@@ -51,7 +51,7 @@ class TopicExtractor:
         negative_matches = []
         combined = " ".join(fields.values())
         for negative in self.negative_topics:
-            if normalize_for_matching(negative) in combined:
+            if contains_term(combined, normalize_field(negative)):
                 negative_matches.append(negative)
 
         topics = list(weighted_matches.keys())
@@ -73,7 +73,7 @@ class TopicExtractor:
             metadata = ExtractionMetadata(
                 method=ExtractionMethod.RULE,
                 extractor_name="topic_extractor",
-                extractor_version="v1",
+                extractor_version="v2",
                 extracted_at=datetime.now(timezone.utc),
                 confidence=result.confidence,
             )
@@ -81,7 +81,12 @@ class TopicExtractor:
                 item.model_copy(
                     update={
                         "topics": _dedupe([*item.topics, *result.topics]),
-                        "extraction_metadata": [*item.extraction_metadata, metadata],
+                        "extraction_metadata": [
+                            m
+                            for m in item.extraction_metadata
+                            if m.extractor_name != metadata.extractor_name
+                        ]
+                        + [metadata],
                     }
                 )
             )
@@ -89,13 +94,11 @@ class TopicExtractor:
 
     def _matching_fields(self, item: IntelligenceItem) -> dict[str, str]:
         return {
-            "title": normalize_for_matching(item.title),
-            "abstract": normalize_for_matching(
+            "title": normalize_field(item.title),
+            "abstract": normalize_field(
                 " ".join([item.abstract or "", item.content_snippet or ""])
             ),
-            "keywords": normalize_for_matching(
-                " ".join([*item.keywords, *item.entities])
-            ),
+            "keywords": normalize_field(" ".join([*item.keywords, *item.entities])),
         }
 
 

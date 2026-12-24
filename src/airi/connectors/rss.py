@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gzip
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -56,6 +57,8 @@ class RSSConnector(BaseConnector):
         request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(request, timeout=20) as response:
             data: bytes = response.read()
+        if data.startswith(b"\x1f\x8b"):
+            data = gzip.decompress(data)
         return data.decode("utf-8")
 
     def parse_feed(

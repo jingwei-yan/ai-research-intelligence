@@ -5,6 +5,11 @@ on:
     - cron: "30 8 * * 1"
   workflow_dispatch:
 
+# These jobs publish to the same branch. Read its latest state after waiting.
+concurrency:
+  group: airi-reports-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -13,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -26,4 +33,4 @@ jobs:
           git config user.email "bot@example.com"
           git add data/reports/eval
           git diff --cached --quiet || git commit -m "Update weekly eval report"
-          git push || true
+          git push

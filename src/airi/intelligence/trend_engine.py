@@ -38,10 +38,14 @@ class TrendEngine:
         items: list[IntelligenceItem],
         window_days: int = 30,
     ) -> TrendAnalysisResult:
+        if window_days <= 0:
+            raise ValueError("window_days must be positive")
         window_end = datetime.now(timezone.utc)
         window_start = window_end - timedelta(days=window_days)
         window_items = [
-            item for item in items if _item_time(item) >= window_start and item.topics
+            item
+            for item in items
+            if window_start <= _item_time(item) <= window_end and item.topics
         ]
         previous_counts = self._previous_window_counts(window_start, window_days)
         grouped: dict[str, list[IntelligenceItem]] = defaultdict(list)
@@ -77,9 +81,16 @@ class TrendEngine:
         items: list[IntelligenceItem],
         as_of: datetime | None = None,
     ) -> None:
-        date_key = (as_of or datetime.now(timezone.utc)).date().isoformat()
+        end = as_of or datetime.now(timezone.utc)
+        date_key = end.date().isoformat()
         timeseries = self.state_store.load_topic_timeseries()
-        day_counts = _topic_counts(items)
+        day_counts = _topic_counts(
+            [
+                item
+                for item in items
+                if end - timedelta(days=30) <= _item_time(item) <= end
+            ]
+        )
         timeseries[date_key] = {
             topic: {
                 "item_count": counts["item_count"],
@@ -98,19 +109,29 @@ class TrendEngine:
         window_start: datetime,
         window_days: int,
     ) -> dict[str, int]:
-        previous_start = window_start - timedelta(days=window_days)
-        counts: dict[str, int] = defaultdict(int)
-        for date_key, topics in self.state_store.load_topic_timeseries().items():
+        # Snapshots overlap. Compare with one observation, never their sum.
+        end = window_start.date()
+        start = end - timedelta(days=window_days)
+        latest = None
+        counts: dict[str, int] = {}
+        for key, topics in self.state_store.load_topic_timeseries().items():
             try:
-                day = datetime.fromisoformat(date_key).replace(tzinfo=timezone.utc)
+                day = datetime.fromisoformat(key).date()
             except ValueError:
                 continue
-            if not previous_start <= day < window_start or not isinstance(topics, dict):
+            if not start < day <= end or (latest is not None and day <= latest):
                 continue
-            for topic, metrics in topics.items():
-                if isinstance(metrics, dict):
-                    counts[str(topic)] += int(metrics.get("item_count", 0))
-        return dict(counts)
+            if not isinstance(topics, dict):
+                continue
+            counts = {
+                topic: metrics["item_count"]
+                for topic, metrics in topics.items()
+                if isinstance(metrics, dict)
+                and isinstance(metrics.get("item_count"), int)
+                and metrics["item_count"] >= 0
+            }
+            latest = day
+        return counts
 
     def _build_trend(
         self,
@@ -204,8 +225,7 @@ def _topic_counts(items: list[IntelligenceItem]) -> dict[str, dict[str, Any]]:
         for topic in item.topics:
             grouped[topic].append(item)
     return {
-        topic: _counts_for_items(topic_items)
-        for topic, topic_items in grouped.items()
+        topic: _counts_for_items(topic_items) for topic, topic_items in grouped.items()
     }
 
 

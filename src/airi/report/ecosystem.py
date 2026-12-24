@@ -4,13 +4,12 @@ from datetime import datetime, timezone
 
 from airi.intelligence import CrossSourceSignal, PaperRepoLink
 from airi.models import IntelligenceItem, ItemType
-from airi.report.markdown import MarkdownReportRenderer
-from airi.report.weekly import (
-    _correlation_section,
-    _items_section,
-    _link_section,
-    _ranked,
+from airi.report.markdown import (
+    MarkdownReportRenderer,
+    format_item_line,
+    safe_markdown_text,
 )
+from airi.report.weekly import _ranked, _top_reason
 
 
 class EcosystemReportGenerator:
@@ -63,3 +62,43 @@ def _type(
     limit: int,
 ) -> list[IntelligenceItem]:
     return [item for item in items if item.item_type == item_type][:limit]
+
+
+def _items_section(items: list[IntelligenceItem], *, ranked: bool = False) -> str:
+    if not items:
+        return "暂无条目。"
+    lines = []
+    for index, item in enumerate(items, start=1):
+        line = format_item_line(item, index if ranked else None)
+        reason = _top_reason(item)
+        if reason:
+            line += f" — 原因：{safe_markdown_text(reason)}"
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def _correlation_section(signals: list[CrossSourceSignal]) -> str:
+    if not signals:
+        return "暂无跨源信号。"
+    lines = []
+    for signal in sorted(signals, key=lambda item: (-item.strength, item.topic)):
+        lines.append(
+            f"- {safe_markdown_text(signal.topic)}: 强度={signal.strength:.2f}; "
+            f"来源={', '.join(signal.sources)}; 条目数={len(signal.item_ids)}"
+        )
+    return "\n".join(lines)
+
+
+def _link_section(links: list[PaperRepoLink]) -> str:
+    if not links:
+        return "暂无 Paper-Repo 关联。"
+    lines = []
+    for link in links:
+        terms = ", ".join(link.matched_terms) if link.matched_terms else "暂无"
+        lines.append(
+            f"- `{link.paper_item_id}` -> `{link.repo_item_id}` "
+            f"置信度={link.confidence:.2f}; "
+            f"原因={safe_markdown_text(link.reason)}; "
+            f"匹配={safe_markdown_text(terms)}"
+        )
+    return "\n".join(lines)

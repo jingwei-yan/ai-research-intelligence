@@ -22,18 +22,24 @@ class RankingEvaluator:
         report_markdown: str = "",
     ) -> dict[str, float]:
         gold = load_gold_items(self.gold_path)
-        return {
+        coverage = evidence_coverage_for_report(report_markdown)
+        metrics = {
             "precision_at_5": precision_at_k(items, gold, 5),
             "precision_at_10": precision_at_k(items, gold, 10),
             "duplicate_rate": duplicate_rate(items),
-            "evidence_coverage": evidence_coverage_for_report(report_markdown),
             "negative_filter_presence": negative_filter_presence(items),
         }
+
+        if coverage is not None:
+            metrics["evidence_coverage"] = coverage
+        return metrics
 
     def render_markdown(self, metrics: dict[str, float]) -> str:
         lines = ["# AI Research Intelligence Eval Report", "", "## Metrics"]
         for key in sorted(metrics):
             lines.append(f"- {key}: {metrics[key]:.3f}")
+        if "evidence_coverage" not in metrics:
+            lines.append("- evidence_coverage: N/A (no trend claims supplied)")
         lines.append("")
         lines.append(f"Gold file: `{self.gold_path}`")
         return "\n".join(lines).rstrip() + "\n"

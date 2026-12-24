@@ -19,7 +19,7 @@ def test_run_weekly_dry_run_supports_no_email() -> None:
             capture_output=True,
             text=True,
         )
-        reports = sorted(Path("data/reports/weekly").glob("*.md"))
+        reports = sorted(Path("data/reports/preview/weekly").glob("*.md"))
         assert reports
         report_text = reports[-1].read_text(encoding="utf-8")
         preview = preview_without_credentials(
@@ -34,20 +34,7 @@ def test_run_weekly_dry_run_supports_no_email() -> None:
     assert result.returncode == 0
     assert "Weekly report:" in result.stdout
     assert "super-secret" not in result.stdout
-    for heading in [
-        "AI 技术情报周报",
-        "执行摘要",
-        "本周高价值条目",
-        "论文",
-        "GitHub / DevTools 项目",
-        "公司 / 实验室动态",
-        "社区信号",
-        "黑客松 / 机会",
-        "新兴趋势",
-        "跨源信号",
-        "Paper-Repo 关联",
-        "建议行动",
-    ]:
+    for heading in ["本周先读", "论文", "数据与依据", "排序依据"]:
         assert heading in report_text
     for english_scaffold in [
         "Executive Summary",

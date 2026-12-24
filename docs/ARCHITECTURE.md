@@ -1,10 +1,30 @@
-# ARCHITECTURE
+# 系统架构
 
-AIRI 的长期架构路线是：
+周报与生态雷达共享同一条采集流水线。每次任务先选定来源，再合并全部采集结果，一次写入本轮快照。提醒与评测直接读取最近一次快照。
 
-`Source -> Normalize -> Dedupe -> Enrich -> Score -> Trend -> Report -> Email`
+```mermaid
+flowchart TD
+  W[周报] --> F[选择已启用的来源]
+  E[生态雷达] --> F
+  F --> C[逐源采集与标准化]
+  C --> S[合并快照]
+  C --> H[各来源健康记录]
+  S --> P[主题与实体抽取、去重、评分]
+  P --> T[计算跨源分数并重新排序]
+  T --> R[Markdown 报告]
+  R --> D[保存正式批次与趋势]
+  R --> M[可选邮件投递]
+```
 
-当前仓库处于 Step 2：配置系统。这个阶段只建立配置加载、结构校验和 CLI 检查能力，不实现任何真实连接器、评分、LLM、报告、邮件发送、数据库或仪表盘。
+## 运行边界
+
+- `src/airi/pipeline/sources.py` 负责按配置创建连接器。生态雷达先按来源白名单筛选。
+- `FetchPipeline.run` 合并条目并记录各来源错误。部分来源失败时保留其余结果。自动采集遇到错误且没有任何条目时终止后续报告生成。
+- `scripts/_automation.py` 解析运行参数，`pipeline/jobs.py` 决定采集范围与状态写入时机，`delivery/report.py` 处理邮件预览与投递。
+- `pipeline/analysis.py` 在内存中完成去重与评分。先查询历史，再计算新颖性和跨源分数，最后按更新后的总分排序。
+- `pipeline/reports.py` 用同一批数据生成报告。正式周报和生态雷达写出后才更新快照，只有正式周报更新趋势与已见记录。预览单独写入 preview 目录。
+- 采集诊断记录最近一次尝试。失败时诊断可能比快照新。每个文件独立原子替换，多个文件之间没有事务保证。
+- `data/state/latest_items.jsonl` 只保留最近一批数据。多次独立采集会相互覆盖，历史报告保存在 `data/reports/`。
 
 ## Config Layer
 
@@ -12,7 +32,7 @@ AIRI 的长期架构路线是：
 
 - `sources.yml` 定义公开来源及默认启用状态。
 - `topics.yml` 定义主要研究主题和负面主题。
-- `scoring.yml` 定义未来评分所需的权重、阈值和数量限制。
+- `scoring.yml` 定义评分所需的权重、阈值和数量限制。
 - `profile.example.yml`、`email.example.yml`、`watchlists.example.yml` 提供可复制的本地配置模板。
 - `profile.local.yml`、`email.local.yml`、`watchlists.local.yml` 是可选本地覆盖文件，不属于公开配置。
 
@@ -24,12 +44,12 @@ AIRI 的长期架构路线是：
 
 ## Data Contract Layer
 
-Step 3 introduces the internal model layer under `src/airi/models/`. This layer defines the contracts that later connectors, normalizers, scorers, trend detectors, and report generators must exchange.
+The internal model layer lives under `src/airi/models/`. This layer defines the contracts that later connectors, normalizers, scorers, trend detectors, and report generators must exchange.
 
 Design goals:
 
 - **Traceability**：`IntelligenceItem` embeds `SourceMetadata`, so every normalized item keeps the original source, URL, connector name, connector version, fetch timestamp, and raw payload hash.
-- **Evidence-grounded reporting**：`EvidenceRef` lets future `TrendClaim` and report sections point back to specific evidence items instead of making unsupported claims.
+- **Evidence-grounded reporting**：`EvidenceRef` lets `TrendClaim` and report sections point back to specific evidence items instead of making unsupported claims.
 - **Explainable ranking**：`ScoreBundle` stores dimension-level scores, while `ScoreBreakdown` records human-readable reasons and related evidence item IDs.
 - **Extraction auditability**：`ExtractionMetadata` records extraction method, extractor name, extractor version, timestamp, and optional confidence for topics/entities/keywords.
 - **Modular source signals**：`SignalBundle` separates common, paper, GitHub, community, hackathon, and company signals so new source families can be added without changing every item contract.
@@ -38,7 +58,7 @@ This layer deliberately does not implement fetching, normalization algorithms, r
 
 ## Storage Layer
 
-Step 4 introduces a lightweight JSON/JSONL storage layer under `src/airi/storage/`. It is designed for personal use and GitHub Actions without requiring SQLite, Postgres, a vector database, or any server process.
+JSON and JSONL storage lives under `src/airi/storage/`. It is designed for personal use and GitHub Actions without requiring SQLite, Postgres, a vector database, or any server process.
 
 Storage responsibilities:
 
@@ -54,7 +74,7 @@ This layer does not fetch external data, call APIs, score items, detect trends, 
 
 ## Normalization Layer
 
-Step 5 introduces reusable normalization utilities under `src/airi/normalize/`. Future connectors should call this layer instead of implementing ad hoc cleanup inside each source adapter.
+Normalization utilities live under `src/airi/normalize/`. Future connectors should call this layer instead of implementing ad hoc cleanup inside each source adapter.
 
 Responsibilities:
 
@@ -69,7 +89,7 @@ This layer does not fetch source data, rank items, detect trends, call LLMs, gen
 
 ## Connector Layer And Fetch Pipeline
 
-Step 6 introduces connector contracts under `src/airi/connectors/` and a sequential fetch pipeline under `src/airi/pipeline/`.
+The pipeline uses connector contracts under `src/airi/connectors/` and a sequential fetch pipeline under `src/airi/pipeline/`.
 
 Connector contract:
 
@@ -85,11 +105,11 @@ The fetch pipeline runs connectors sequentially for now, aggregates normalized i
 
 Failure behavior is source-isolated by default: one connector error does not stop the whole run. Strict mode exists for CI/debugging and raises when any connector reports errors.
 
-`FakeConnector` is the only connector in this step. It is deterministic and intended for smoke tests, CLI checks, and pipeline tests. Real arXiv, GitHub, Hacker News, OpenReview, RSS/company blog, and Devpost connectors will be added after the base contract is stable.
+`FakeConnector` supplies deterministic offline fixtures for pipeline tests.
 
 ## First Real Source Connector: arXiv
 
-Step 7 adds `ArxivConnector` as the first real external source connector. It uses the public arXiv Atom API for metadata-only fetching and does not download PDFs.
+`ArxivConnector` uses the public arXiv Atom API for metadata-only fetching and does not download PDFs.
 
 The connector is config-driven through `configs/sources.yml`:
 
@@ -105,7 +125,7 @@ The connector remains low-cost by keeping small limits, sorting by submitted dat
 
 ## Repository Metadata Source: GitHub
 
-Step 8 adds `GitHubConnector` as the first repository metadata source. It uses GitHub Search Repositories API and deliberately avoids cloning repositories, fetching file trees, downloading archives, or reading repository contents.
+`GitHubConnector` uses GitHub Search Repositories API and deliberately avoids cloning repositories, fetching file trees, downloading archives, or reading repository contents.
 
 The connector is config-driven through `configs/sources.yml`:
 
@@ -121,8 +141,6 @@ The design remains low-cost and GitHub Actions friendly: small search limits, op
 
 ## Ecosystem Signal Sources: Hacker News And Company RSS
 
-Step 9 adds two metadata-only ecosystem signal sources.
-
 `HackerNewsConnector` captures community attention around AI agents, coding agents, LLM infrastructure, protocols, and developer tools. It reads official Hacker News Firebase API story metadata only. It does not crawl comments or scrape linked pages.
 
 `CompanyBlogsConnector` captures official company and lab movement from configured RSS/Atom feeds. It reads feed entry metadata only and does not scrape full article pages.
@@ -130,8 +148,6 @@ Step 9 adds two metadata-only ecosystem signal sources.
 Both connectors are config-driven, low-cost, and source-isolated by the fetch pipeline. Their outputs feed the same `RawSourceItem` and `IntelligenceItem` contracts as arXiv and GitHub, preserving payload hashes, source metadata, canonical URLs, source-specific signals, and content fingerprints.
 
 ## Research Review And Opportunity Sources
-
-PR 10 completes the current ingestion layer with two optional metadata sources.
 
 `OpenReviewConnector` adds public research-review metadata from configurable venues and query terms. It is defensive because OpenReview content schemas differ across venues, and it never downloads PDFs.
 
@@ -141,8 +157,6 @@ Both connectors plug into the same `BaseConnector` and `FetchPipeline` contracts
 
 ## Intelligence Layer
 
-PR 11 introduces the first deterministic intelligence processing layer after ingestion.
-
 Components:
 
 - `DedupeEngine` removes duplicate `IntelligenceItem` objects using exact IDs, canonical URLs, source-specific keys, content fingerprints, and conservative near-title matching.
@@ -150,13 +164,11 @@ Components:
 - `TopicExtractor` uses configured topic keywords from `configs/topics.yml` and records `ExtractionMetadata` with method `RULE`.
 - `EntityExtractor` uses built-in known entities plus optional watchlists and records `ExtractionMetadata` with method `RULE`.
 
-This layer is deterministic and intentionally does not use LLMs, embeddings, vector databases, ranking models, trend detection, paper-repo linking, or cross-source correlation. Those capabilities remain deferred.
+This layer is deterministic and intentionally does not use LLMs, embeddings, vector databases, ranking models, trend detection, paper-repo linking, or cross-source correlation.
 
 Dedupe preserves evidence by returning duplicate groups with representative IDs, removed duplicate IDs, reasons, and confidence scores. Topic/entity extraction preserves existing item fields and appends extracted values rather than deleting prior metadata.
 
 ## Ranking Layer
-
-PR 12 adds the deterministic ranking layer under `src/airi/rank/`.
 
 Components:
 
@@ -166,11 +178,11 @@ Components:
 
 The scoring layer is config-driven through `configs/scoring.yml` and explainable through `ScoreBreakdown` records. It does not call LLMs, use embeddings, query external APIs, or use a database.
 
-Momentum and cross-source correlation are explicit placeholders in this PR. They return `0.0` with explanation text until the trend engine and correlation layer are implemented later.
+自动任务按主题快照增长计算动量，再根据跨来源类别数更新总分，最后统一排序。参见[评分规则](SCORING.md)。
 
 ## Trend And Cross-Source Intelligence
 
-PR 13 adds a deterministic intelligence layer above item-level scoring:
+Three components analyze relationships between items.
 
 - `TrendEngine` builds `TopicTrend` and `TrendClaim` objects from recent `IntelligenceItem` records and stored `topic_timeseries.json` history.
 - `CrossSourceAnalyzer` identifies when a topic spans multiple ecosystem categories such as papers, repos, community discussion, company updates, and hackathons.
@@ -181,8 +193,6 @@ This layer is evidence-grounded. Every non-noise `TrendClaim` includes `Evidence
 The layer remains deterministic and low-cost: no LLM calls, no embeddings, no vector database, no graph database, and no external network access are required.
 
 ## Report Layer
-
-PR 14-A adds deterministic markdown report generation under `src/airi/report/`.
 
 The report layer sits after fetch, normalization, intelligence extraction, scoring/ranking, trend analysis, cross-source correlation, and paper-repo linking. It does not fetch data itself and does not call external APIs.
 
@@ -197,7 +207,7 @@ Reports are written as markdown files under `data/reports/<type>/` by default. E
 
 ## Delivery Layer
 
-PR 14-B adds `src/airi/delivery/` for plain-text email delivery. SMTP credentials are read only from environment variables or GitHub Secrets. The delivery layer supports preview mode, writes `.eml` previews locally, and never logs SMTP passwords or API keys.
+`src/airi/delivery/` handles plain-text email. SMTP credentials are read only from environment variables or GitHub Secrets. The delivery layer supports preview mode, writes `.eml` previews locally, and never logs SMTP passwords or API keys.
 
 ## Automation Layer
 

@@ -87,7 +87,8 @@ def test_scores_are_clamped_between_zero_and_one() -> None:
 
     scores = scorer().score(item)
 
-    for value in scores.model_dump(exclude={"breakdowns"}).values():
+    assert all(0 <= weight <= 1 for weight in scores.weights.values())
+    for value in scores.model_dump(exclude={"breakdowns", "weights"}).values():
         assert 0.0 <= value <= 1.0
 
 

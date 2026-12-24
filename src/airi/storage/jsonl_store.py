@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 import json
-import os
-import tempfile
 from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import Any
+
+from airi.storage.atomic import atomic_write_text
 
 
 class JSONLStore:
@@ -26,7 +26,7 @@ class JSONLStore:
         text = "\n".join(lines)
         if text:
             text += "\n"
-        self._atomic_write_text(path, text)
+        atomic_write_text(path, text)
         return path
 
     def append_jsonl(
@@ -67,24 +67,3 @@ class JSONLStore:
         if path.is_absolute() or ".." in path.parts:
             raise ValueError(f"Unsafe relative path: {relative_path}")
         return self.base_dir / path
-
-    @staticmethod
-    def _atomic_write_text(path: Path, text: str) -> None:
-        temp_path: str | None = None
-        try:
-            with tempfile.NamedTemporaryFile(
-                "w",
-                encoding="utf-8",
-                dir=path.parent,
-                delete=False,
-            ) as file:
-                temp_path = file.name
-                file.write(text)
-                file.flush()
-                os.fsync(file.fileno())
-            os.replace(temp_path, path)
-        finally:
-            if temp_path is not None:
-                temp = Path(temp_path)
-                if temp.exists():
-                    temp.unlink()

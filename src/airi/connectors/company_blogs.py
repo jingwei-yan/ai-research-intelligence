@@ -69,7 +69,9 @@ class CompanyBlogsConnector(RSSConnector):
                     fetched_at=fetched_at,
                 )
             except Exception as exc:  # noqa: BLE001
-                self._feed_errors.append(f"feed {feed_name} failed: {exc}")
+                self._feed_errors.append(
+                    f"feed {feed_name} failed: {type(exc).__name__}"
+                )
                 continue
             for item in feed_items:
                 item.raw_payload["feed_name"] = feed_name

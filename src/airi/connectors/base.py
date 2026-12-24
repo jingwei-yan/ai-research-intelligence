@@ -50,7 +50,7 @@ class BaseConnector(ABC):
         try:
             raw_items = self.fetch_raw(since=since, limit=limit)
         except Exception as exc:  # noqa: BLE001
-            result.errors.append(f"fetch_raw failed: {exc}")
+            result.errors.append(f"fetch_raw failed: {type(exc).__name__}")
             result.completed_at = datetime.now(timezone.utc)
             return items, result
 
@@ -59,7 +59,9 @@ class BaseConnector(ABC):
             try:
                 items.append(self.normalize(raw_item))
             except Exception as exc:  # noqa: BLE001
-                result.errors.append(f"normalize item {index} failed: {exc}")
+                result.errors.append(
+                    f"normalize item {index} failed: {type(exc).__name__}"
+                )
 
         result.normalized_count = len(items)
         result.completed_at = datetime.now(timezone.utc)

@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, TypeVar
 
-import yaml  # type: ignore[import-untyped]
+import yaml
 from pydantic import BaseModel, ValidationError
 
 from airi.config.schema import (
@@ -74,7 +74,10 @@ def load_email_config(config_dir: Path | str = CONFIG_DIR) -> EmailExampleConfig
     path = _override_or_default(root, "email")
     config = _load_model(path, EmailExampleConfig)
     if path.name == "email.example.yml":
-        validate_email_example_has_no_real_secrets(config)
+        try:
+            validate_email_example_has_no_real_secrets(config)
+        except ValueError as exc:
+            raise ConfigLoadError(str(exc)) from None
     return config
 
 
@@ -106,9 +109,17 @@ def _load_model(path: Path, model_type: type[ConfigModel]) -> ConfigModel:
     except FileNotFoundError as exc:
         raise ConfigLoadError(f"Config file not found: {path}") from exc
     except ValidationError as exc:
-        raise ConfigLoadError(f"Invalid config file: {path}\n{exc}") from exc
+        details = ", ".join(
+            ".".join(map(str, e["loc"])) + " (" + e["type"] + ")"
+            for e in exc.errors(include_input=False)
+        )
+        raise ConfigLoadError(f"Invalid config file: {path}: {details}") from None
     except yaml.YAMLError as exc:
-        raise ConfigLoadError(f"Invalid YAML file: {path}\n{exc}") from exc
+        mark = getattr(exc, "problem_mark", None)
+        where = f":{mark.line + 1}:{mark.column + 1}" if mark else ""
+        raise ConfigLoadError(f"Invalid YAML file: {path}{where}") from None
+    except (OSError, UnicodeError) as exc:
+        raise ConfigLoadError(f"Cannot read {path}: {type(exc).__name__}") from None
 
 
 def _load_yaml(path: Path) -> dict[str, Any]:

@@ -61,3 +61,13 @@ def test_rss_connector_parses_atom_feed_entries() -> None:
     assert len(items) == 1
     assert items[0].raw_title == "Model update"
     assert items[0].raw_payload["tags"] == ["models"]
+
+
+def test_compressed_feed(monkeypatch):
+    import gzip
+    from io import BytesIO
+
+    xml = "<rss>技术动态</rss>"
+    response = BytesIO(gzip.compress(xml.encode()))
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **kw: response)
+    assert RSSConnector()._fetch_feed_text("https://example.org/feed") == xml
