@@ -5,16 +5,14 @@ import platform
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Optional
 
 import typer
 
 from airi import __version__
 from airi.config import ConfigLoadError, load_app_config
-from airi.config.schema import SourceConfig
 from airi.connectors import (
     ArxivConnector,
-    BaseConnector,
     CompanyBlogsConnector,
     DevpostConnector,
     FakeConnector,
@@ -23,6 +21,7 @@ from airi.connectors import (
     OpenReviewConnector,
 )
 from airi.delivery import EmailConfigError, EmailDelivery, preview_without_credentials
+from airi.delivery.report import default_email_subject as _default_email_subject
 from airi.eval import DEFAULT_GOLD_PATH, RankingEvaluator
 from airi.intelligence import (
     CrossSourceAnalyzer,
@@ -36,6 +35,7 @@ from airi.intelligence import (
 from airi.models import IntelligenceItem
 from airi.pipeline import FetchPipeline
 from airi.pipeline.fetch import FetchPipelineResult
+from airi.pipeline.sources import enabled_connectors
 from airi.rank import ItemRanker, ItemScorer, explain_score, summarize_top_items
 from airi.report import (
     AlertsReportGenerator,
@@ -93,7 +93,8 @@ def doctor(
 def validate_config() -> None:
     """Validate all default configuration files."""
     try:
-        load_app_config()
+        config = load_app_config()
+        enabled_connectors(config.sources.sources)
     except ConfigLoadError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=1) from exc
@@ -179,11 +180,10 @@ def fetch_all(
     """Fetch all enabled configured sources into one combined latest_items file."""
     try:
         app_config = load_app_config()
+        connectors = enabled_connectors(app_config.sources.sources, days=days)
     except ConfigLoadError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=1) from exc
-
-    connectors = _enabled_connectors(app_config.sources.sources, days=days)
     paths = StoragePaths.default()
     pipeline = FetchPipeline(connectors=connectors, state_store=StateStore(paths))
     since = datetime.now(timezone.utc) - timedelta(days=days) if days else None
@@ -420,45 +420,6 @@ def _run_configured_single_source(
         raise typer.Exit(code=1) from exc
 
     _print_fetch_result(result)
-
-
-ConnectorFactory = Callable[[SourceConfig], BaseConnector]
-
-
-def _connector_factories() -> dict[str, ConnectorFactory]:
-    return {
-        "arxiv": ArxivConnector,
-        "github": GitHubConnector,
-        "hackernews": HackerNewsConnector,
-        "company_blogs": CompanyBlogsConnector,
-        "openreview": OpenReviewConnector,
-        "devpost": DevpostConnector,
-    }
-
-
-def _enabled_connectors(
-    source_configs: list[SourceConfig],
-    *,
-    days: int | None = None,
-) -> list[BaseConnector]:
-    connectors: list[BaseConnector] = []
-    factories = _connector_factories()
-    for source_config in source_configs:
-        if not source_config.enabled:
-            continue
-        factory = factories.get(source_config.id)
-        if factory is None:
-            continue
-        effective_config = source_config
-        if days is not None:
-            if source_config.id == "devpost":
-                effective_config = source_config.model_copy(update={"days_ahead": days})
-            else:
-                effective_config = source_config.model_copy(
-                    update={"freshness_days": days}
-                )
-        connectors.append(factory(effective_config))
-    return connectors
 
 
 def _print_fetch_result(result: FetchPipelineResult) -> None:
@@ -889,20 +850,6 @@ def _read_report(report_path: Path) -> str:
         return report_path.read_text(encoding="utf-8")
     except FileNotFoundError as exc:
         raise typer.BadParameter(f"Report not found: {report_path}") from exc
-
-
-def _default_email_subject(report_path: Path) -> str:
-    report_type = report_path.parent.name
-    date = report_path.stem
-    if report_type == "weekly":
-        return f"[AI 技术情报] 周报 - {date}"
-    if report_type == "ecosystem":
-        return f"[AI 生态雷达] 更新 - {date}"
-    if report_type == "alerts":
-        return f"[AI 技术情报提醒] {date}"
-    if report_type == "eval":
-        return f"[AI Research Intelligence] Eval - {date}"
-    return f"[AI Research Intelligence] Report - {date}"
 
 
 def _dated_filename(prefix: str) -> str:

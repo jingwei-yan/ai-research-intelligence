@@ -70,6 +70,10 @@ class FetchPipeline:
         self.state_store.save_latest_items(
             item.model_dump(mode="json") for item in result.items
         )
+        self.save_diagnostics(result)
+
+    def save_diagnostics(self, result: FetchPipelineResult) -> None:
+        """Record the attempted fetch independently from the last usable batch."""
         self.state_store.save_source_health(
             {
                 connector_result.source.value: self._source_health_entry(

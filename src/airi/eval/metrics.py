@@ -32,12 +32,24 @@ def duplicate_rate(items: list[IntelligenceItem]) -> float:
     return duplicates / len(items)
 
 
-def evidence_coverage_for_report(markdown_text: str) -> float:
-    claims = len(re.findall(r"(?im)^- .*confidence=", markdown_text))
-    if claims == 0:
-        return 1.0
-    evidence_mentions = len(re.findall(r"`[^`]+`", markdown_text))
-    return min(1.0, evidence_mentions / claims)
+def evidence_coverage_for_report(markdown_text: str) -> float | None:
+    """Count each trend claim once, even if it cites multiple items."""
+    blocks = re.split(r"(?m)(?=^- |^## )", markdown_text)
+    claims = [
+        block
+        for block in blocks
+        if re.match(r"^- .*?(?:confidence=|\(置信度=)", block, re.I)
+    ]
+    if not claims:
+        return None
+    covered = sum(
+        bool(
+            re.search(r"\[来源 \d+\]\(<https?://", block)
+            or re.search(r"(?m)^ +(?:Evidence:|证据：)\s*\n +- `[^`]+`", block, re.I)
+        )
+        for block in claims
+    )
+    return covered / len(claims)
 
 
 def negative_filter_presence(items: list[IntelligenceItem]) -> float:

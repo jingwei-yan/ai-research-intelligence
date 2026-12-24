@@ -2,11 +2,11 @@ primary_topics:
   - id: ai_agents
     name: AI Agents
     description: Autonomous and semi-autonomous AI agent systems.
-    keywords: [agent, agents, autonomous, workflow]
+    keywords: [agent, agents, autonomous, workflow, workflows]
   - id: coding_agents
     name: Coding Agents
     description: AI systems that write, review, test, or refactor code.
-    keywords: [coding agent, code generation, software engineering]
+    keywords: [coding agent, coding agents, code generation, software engineering]
   - id: agent_memory
     name: Agent Memory
     description: Memory, state, context, and long-horizon personalization for agents.
@@ -14,7 +14,7 @@ primary_topics:
   - id: llm_infra
     name: LLM Infrastructure
     description: Serving, evaluation, orchestration, and reliability infrastructure for LLMs.
-    keywords: [llm, inference, evals, orchestration]
+    keywords: [llm, llms, inference, evals, orchestration]
   - id: devtools
     name: Developer Tools
     description: Tools that improve developer workflows with AI assistance.
@@ -22,11 +22,11 @@ primary_topics:
   - id: protocols
     name: Protocols
     description: Agent, tool, context, and interoperability protocols.
-    keywords: [protocol, mcp, interoperability, tools]
+    keywords: [protocol, protocols, mcp, interoperability, tools]
   - id: research_automation
     name: Research Automation
     description: Systems for automating literature review, experiments, and insight tracking.
-    keywords: [research automation, literature, experiment, intelligence]
+    keywords: [research automation, literature, experiment, experiments, intelligence]
 negative_topics:
   - unrelated crypto trading
   - generic consumer gadget news

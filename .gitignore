@@ -14,3 +14,10 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .venv/
+
+# Local packaging output
+data/reports/preview/
+data/reports/email_preview/
+*.egg-info/
+build/
+dist/

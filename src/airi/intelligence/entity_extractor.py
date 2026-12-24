@@ -5,8 +5,8 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from airi.intelligence.matching import contains_term, normalize_field
 from airi.models import ExtractionMetadata, ExtractionMethod, IntelligenceItem
-from airi.normalize import normalize_for_matching
 
 BUILT_IN_ENTITIES = [
     "OpenAI",
@@ -56,7 +56,7 @@ class EntityExtractor:
         )
 
     def extract(self, item: IntelligenceItem) -> EntityExtractionResult:
-        text = normalize_for_matching(
+        text = normalize_field(
             " ".join(
                 [
                     item.title,
@@ -69,8 +69,8 @@ class EntityExtractor:
         entities = []
         patterns = []
         for entity in self.entities:
-            pattern = normalize_for_matching(entity)
-            if pattern and pattern in text:
+            pattern = normalize_field(entity)
+            if contains_term(text, pattern):
                 entities.append(entity)
                 patterns.append(pattern)
         confidence = min(1.0, 0.4 + 0.2 * len(entities)) if entities else 0.0
@@ -88,7 +88,7 @@ class EntityExtractor:
             metadata = ExtractionMetadata(
                 method=ExtractionMethod.RULE,
                 extractor_name="entity_extractor",
-                extractor_version="v1",
+                extractor_version="v2",
                 extracted_at=datetime.now(timezone.utc),
                 confidence=result.confidence,
             )
@@ -96,7 +96,12 @@ class EntityExtractor:
                 item.model_copy(
                     update={
                         "entities": _dedupe([*item.entities, *result.entities]),
-                        "extraction_metadata": [*item.extraction_metadata, metadata],
+                        "extraction_metadata": [
+                            m
+                            for m in item.extraction_metadata
+                            if m.extractor_name != metadata.extractor_name
+                        ]
+                        + [metadata],
                     }
                 )
             )

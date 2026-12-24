@@ -6,7 +6,9 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class StrictConfigModel(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(
+        extra="forbid", str_strip_whitespace=True, hide_input_in_errors=True
+    )
 
 
 class SourceConfig(StrictConfigModel):
@@ -35,6 +37,8 @@ class SourcesConfig(StrictConfigModel):
 
     @model_validator(mode="after")
     def require_enabled_source(self) -> SourcesConfig:
+        if len({s.id for s in self.sources}) != len(self.sources):
+            raise ValueError("Duplicate source ID")
         if not any(source.enabled for source in self.sources):
             raise ValueError("sources.yml must contain at least one enabled source")
         return self
@@ -53,6 +57,8 @@ class TopicsConfig(StrictConfigModel):
 
     @model_validator(mode="after")
     def require_primary_topic(self) -> TopicsConfig:
+        if len({t.id for t in self.primary_topics}) != len(self.primary_topics):
+            raise ValueError("Duplicate topic ID")
         if not self.primary_topics:
             raise ValueError("topics.yml must contain at least one primary topic")
         return self

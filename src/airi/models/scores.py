@@ -24,4 +24,5 @@ class ScoreBundle(BaseModel):
     personal_relevance: float = Field(ge=0.0, le=1.0)
     cross_source_correlation: float = Field(ge=0.0, le=1.0)
     final_score: float = Field(ge=0.0, le=1.0)
+    weights: dict[str, float] = Field(default_factory=dict)
     breakdowns: list[ScoreBreakdown] = Field(default_factory=list)

@@ -1,185 +1,88 @@
-# AI Research Intelligence System
+# AI Research Intelligence
 
-![CI](https://github.com/jingweiyan813-gif/ai-research-intelligence/actions/workflows/eval_weekly.yml/badge.svg)
+**简体中文** · [English](README.en.md)
+
+[![CI](https://github.com/jingwei-yan/ai-research-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/jingwei-yan/ai-research-intelligence/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![License](https://img.shields.io/badge/License-MIT-green)
-
-一句话定位：一个低成本、GitHub Actions 驱动的 AI 技术情报系统，用于追踪 AI Agent、Coding Agent、DevTools 和 LLM Infrastructure 的论文、项目、公司动态、社区热点和黑客松机会。
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 ## 项目定位
 
-这个项目不是：
+AIRI 把论文、开源项目、技术博客和社区讨论整理成一份可追溯的 AI 技术周报。按研究兴趣调整关键词和排序权重，正文先列出三条推荐，再按类别浏览其余内容。评分与证据收在文末。
 
-- 不是 AI News Bot：不追求泛新闻聚合和快讯轰炸。
-- 不是 RSS Digest：不只是把 feed 拼成列表。
-- 不是 LLM Wrapper：v0.1 不调用 LLM，也不依赖 prompt 生成结论。
+**同一批 40 条内容，两种阅读方式**
 
-它是一个 Multi-source AI Research Intelligence System：从多个公开来源收集 metadata，统一成可追溯的数据契约，进行确定性去重、抽取、排序、趋势分析、跨源关联和报告生成。
+- [自动生成的周报](docs/examples/weekly-auto.md)保留来源原文和简介，可直接查看程序的实际输出。
+- [中文编辑样刊](docs/examples/weekly-edited.md)在自动结果上改写标题、补充导读并按主题分组。中文编辑未接入自动流程。
 
-## 为什么做这个项目
+[浏览历史周报](data/reports/weekly/) · [系统架构](docs/ARCHITECTURE.md) · [部署指南](docs/DEPLOYMENT.md)
 
-AI 技术信息源已经过载：GitHub Trending、Hacker News、arXiv、OpenReview、公司博客、黑客松平台都很分散。普通 newsletter 通常不够个性化，也很难解释“为什么这个条目重要”。
+### 一条推荐如何产生
 
-本项目目标是构建一个高信噪比、可追溯、可自动运行的技术情报流：
+以[历史周报](data/reports/weekly/2026-12-21.md)中的 [Staying in the loop](https://openai.com/index/human-oversight-of-ai-research) 为例，使用当前规则重新提取主题。
 
-- 自动追踪公开来源。
-- 保留每条情报的来源和证据。
-- 用确定性规则优先，避免黑盒排序。
-- 通过 GitHub Actions 定时运行。
-- 通过 Email 作为唯一通知渠道。
+| 处理阶段 | 结果 |
+| --- | --- |
+| 识别主题 | AI 智能体、研究自动化。摘要中的 identify 不触发 IDE |
+| 计算贡献 | 默认策略下，来源质量分 0.95 × 权重 0.20 = 0.190 |
+| 检查历史 | 首次出现贡献 0.080，同一链接再次出现贡献 0 |
+| 查看证据 | 快照中的 scores.breakdowns 记录分项依据，scores.weights 保存本次权重 |
 
-## 核心能力
-
-- 多源采集：arXiv、GitHub、Hacker News、Company RSS、OpenReview、Devpost。
-- 统一数据契约：`IntelligenceItem`、`SourceMetadata`、`EvidenceRef`、`ScoreBundle`。
-- 去重与 novelty：基于 ID、canonical URL、fingerprint 和 seen state。
-- Topic / Entity extraction：基于配置和内置 watchlist 的规则抽取。
-- Explainable scoring / ranking：每个分数维度都有 `ScoreBreakdown`。
-- Trend engine：按 topic 计算窗口增长、momentum 和趋势类型。
-- Cross-source correlation：识别同一主题是否跨论文、repo、社区、公司动态出现。
-- Paper-repo linking：启发式连接论文和可能相关的 GitHub repo。
-- Markdown reports：周报、生态雷达、提醒报告。
-- Email delivery：SMTP plain-text 邮件和 dry-run preview。
-- GitHub Actions automation：定时运行、提交报告和状态文件。
-- Lightweight eval：precision@k、duplicate rate、evidence coverage 等轻量指标。
-
-## 系统架构
-
-```text
-Source
-  → Normalize
-  → Dedupe
-  → Extract
-  → Score / Rank
-  → Trend / Correlate
-  → Report
-  → Email / GitHub Actions
-```
-
-设计重点是低成本、可解释、可追溯、可在公开 GitHub 仓库中安全运行。
-
-## 当前支持的信息源
-
-- arXiv：论文 metadata，不下载 PDF。
-- GitHub：repo metadata，不 clone repo，不抓 file tree。
-- Hacker News：story metadata，不抓评论全文。
-- Company RSS：公司 / 实验室公开 feed，不抓全文网页。
-- OpenReview：公开 note/submission metadata，默认关闭。
-- Devpost：hackathon/opportunity metadata，默认关闭。
-
-OpenReview / Devpost 属于可选且 best-effort 的来源，默认 disabled。v0.1 不下载 PDF、不 clone repository、不做 full article scraping。
+[完整评分规则](docs/SCORING.md) · [回归用例](tests/test_quality_regressions.py)
 
 ## 快速开始
 
+在仓库根目录运行以下命令。需要 Python 3.10+，本地生成报告无需配置邮箱或模型密钥。
+
 ```bash
-pip install -e ".[dev]"
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
 airi config validate
-airi fetch all --limit-per-source 10
-airi intelligence dedupe
-airi intelligence extract
-airi intelligence novelty --update-seen
-airi rank --profile intelligence --top 10
-airi trends --update-timeseries
-airi correlate --apply
-airi link paper-repos
-airi report weekly
-airi report ecosystem
-airi report alerts
-airi eval ranking
+python scripts/run_weekly.py --no-email
 ```
 
-真实使用推荐 `airi fetch all`，它会把多个 enabled sources 放进同一个 `FetchPipeline`，并只写一次 `latest_items.jsonl`、`source_health.json` 和 `last_run.json`。单来源命令如 `airi fetch arxiv`、`airi fetch github` 仍然保留，但会覆盖 `latest_items.jsonl`，更适合调试 connector。
+打开 [data/reports/weekly/](data/reports/weekly/) 下当天的 Markdown 文件，查看高分条目、趋势、跨来源主题和论文与代码仓库的候选关联。文件名使用 UTC 日期。
 
-## 推荐自用方式
+**离线预览**可以在安装后运行 `python scripts/run_weekly.py --dry-run --no-email`。它复用本地快照，跳过外部采集和邮件，只写入报告，不改变采集快照、已见条目和趋势历史。预览写入 `data/reports/preview/weekly/`，保留正式报告。
 
-- 本地开发：用 `pip install -e ".[dev]"` 安装，手动跑完整 pipeline。
-- 自动运行：用 GitHub Actions 定时执行 scripts。
-- 通知渠道：Email 是唯一通知渠道，避免引入 Slack / 飞书 / Telegram 复杂度。
-- 私人数据边界：私人笔记、Obsidian vault、private configs 不进入公开仓库。
+## 选择关注内容
+
+| 想调整的内容 | 配置文件 |
+| --- | --- |
+| 信息源、查询条件和时间窗口 | [sources.yml](configs/sources.yml) |
+| 主题关键词和负面主题标记 | [topics.yml](configs/topics.yml) |
+| 排序权重、提醒阈值和报告条数 | [scoring.yml](configs/scoring.yml) |
+| 个人兴趣和关注对象 | 复制 [profile.example.yml](configs/profile.example.yml) 和 [watchlists.example.yml](configs/watchlists.example.yml)，将文件名中的 example 改成 local |
+
+默认采集 arXiv、GitHub、Hacker News 和公司博客。OpenReview 与 Devpost 可选。系统读取公开元数据，使用规则提取主题、去重和评分，无需常驻服务或数据库。跨源信号表示同一主题在多个来源出现，论文与仓库的关联仍需人工核实。
+
+自动任务按每个来源的 `max_results` 和全局 `max_items_per_source` 中较小的值采集。修改后运行 `airi config validate`。本地配置文件会整体替换对应的示例文件。
+
+## 运行与排查
+
+| 任务 | 命令 |
+| --- | --- |
+| 只采集，每个已启用来源最多 10 条 | `airi fetch all --limit-per-source 10` |
+| 从已有数据生成周报并更新已见条目记录 | `python scripts/run_weekly.py --skip-fetch --no-email` |
+| 采集开发者生态动态 | `python scripts/run_ecosystem.py --no-email` |
+| 从最近一次快照检查提醒 | `python scripts/run_alerts.py --no-email` |
+
+报告缺少某个来源时，先查看 `data/state/source_health.json` 中各来源的原始条数、标准化条数和错误记录。采集会替换当前快照，单独执行某一来源的采集命令也会覆盖此前的多源结果。
 
 ## GitHub Actions 自动化
 
-需要在 GitHub Secrets 中配置：
-
-- `SMTP_HOST`
-- `SMTP_PORT`
-- `SMTP_USER`
-- `SMTP_PASS`
-- `REPORT_FROM_EMAIL`
-- `REPORT_TO_EMAIL`
-
-可选：
-
-- `GH_TOKEN` 或 `GITHUB_TOKEN`：用于 GitHub API 更高 rate limit。
-
-工作流位于 `.github/workflows/`：
-
-- `weekly_research.yml`：每周 AI 技术情报周报。
-- `ecosystem_radar.yml`：每两天生态雷达。
-- `urgent_alerts.yml`：每日 / 多次提醒检查。
-- `eval_weekly.yml`：每周轻量 eval。
-
-## 报告示例
-
-示例周报：`docs/examples/weekly_report_example.md`
-
-生成报告命令：
-
-```bash
-airi report weekly
-airi report ecosystem
-airi report alerts
-airi email preview data/reports/weekly/<YYYY-MM-DD>.md
-airi email send data/reports/weekly/<YYYY-MM-DD>.md --dry-run
-```
+[GitHub Actions](.github/workflows/) 可定时生成报告。启用邮件前，请按[部署指南](docs/DEPLOYMENT.md)配置 SMTP 密钥和收件人。
 
 ## 隐私边界
 
-公开仓库可以保存：
+自动任务可将报告及状态提交到仓库，公开前请检查其中的个人兴趣和订阅信息。[隐私说明](docs/PRIVACY.md)
 
-- 代码、默认配置、示例配置。
-- 公开来源 metadata 生成的 state / reports。
-- sample eval labels 和示例报告。
+## 开发
 
-公开仓库不应该保存：
+```bash
+python -m pip install -e '.[dev]'
+make check
+```
 
-- `.env`、SMTP 密码、API key。
-- `*.local.yml`、`configs/*.local.yml`。
-- 私人笔记、Obsidian vault、private docs。
-- 任何无法公开的 recipient / credential 信息。
-
-Secrets 只通过环境变量或 GitHub Secrets 注入。Email report 可能暴露你的研究兴趣和关注主题，请谨慎选择收件人。
-
-## 设计取舍
-
-- Deterministic rules first：v0.1 优先使用可测试、可解释的规则。
-- No LLM in v0.1：不做 LLM 总结，避免成本、漂移和证据幻觉。
-- No database：使用 JSON / JSONL，便于 GitHub Actions 和个人维护。
-- No dashboard：报告优先用 Markdown + Email。
-- GitHub Actions-first：不需要服务器，低成本定时运行。
-
-## Roadmap
-
-v0.1 已完成：
-
-- multi-source connectors
-- fetch pipeline
-- dedupe / novelty / extraction
-- scoring / ranking profiles
-- trend / correlation / paper-repo linking
-- markdown reports
-- email delivery
-- GitHub Actions automation
-- lightweight eval
-
-v0.2 可能方向：
-
-- 更好的 eval gold set 和 ranking regression。
-- 可选 LLM summary，但必须 evidence-grounded。
-- 更稳健的 arXiv / OpenReview 解析和 backoff。
-- GitHub Pages report index。
-- 可选 dashboard（后置，不作为默认路径）。
-
-## License
-
-MIT License，详见 `LICENSE`。
+[采集接口](docs/CONNECTORS.md) · [评分规则](docs/SCORING.md) · [MIT 许可证](LICENSE)

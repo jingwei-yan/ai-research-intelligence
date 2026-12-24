@@ -109,6 +109,7 @@ def _update_correlation_score(
         update={
             "cross_source_correlation": strength,
             "final_score": final_score,
+            "weights": weights if weights is not None else item.scores.weights,
             "breakdowns": breakdowns,
         }
     )

@@ -72,5 +72,5 @@ def _render(title: str, sections: Iterable[tuple[str, str]]) -> str:
     parts = [f"# {safe_markdown_text(title)}"]
     for heading, body in sections:
         cleaned = body.strip() or "暂无内容。"
-        parts.append(f"## {safe_markdown_text(heading)}\n{cleaned}")
+        parts.append(f"## {safe_markdown_text(heading)}\n\n{cleaned}")
     return "\n\n".join(parts).rstrip() + "\n"

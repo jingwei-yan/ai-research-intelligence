@@ -76,7 +76,7 @@ class ArxivConnector(BaseConnector):
                 if len(raw_items) >= effective_limit:
                     return raw_items
             if query_index < len(query_urls) - 1:
-                time.sleep(0.5)
+                time.sleep(3.0)
         return raw_items
 
     def normalize(self, raw: RawSourceItem) -> IntelligenceItem:

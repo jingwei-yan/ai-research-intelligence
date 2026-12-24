@@ -124,6 +124,7 @@ def _patch_config_and_connectors(
     fail_github: bool = False,
 ) -> None:
     import airi.cli as cli_module
+    from airi.pipeline import sources as registry
 
     sources = [
         SourceConfig(id="arxiv", name="arXiv", enabled=True, type="paper"),
@@ -141,12 +142,12 @@ def _patch_config_and_connectors(
         lambda: SimpleNamespace(sources=SimpleNamespace(sources=sources)),
     )
     monkeypatch.setattr(
-        cli_module,
+        registry,
         "ArxivConnector",
         lambda config: FixedConnector(SourceType.ARXIV, count=3),
     )
     monkeypatch.setattr(
-        cli_module,
+        registry,
         "GitHubConnector",
         lambda config: FixedConnector(
             SourceType.GITHUB,
@@ -155,7 +156,7 @@ def _patch_config_and_connectors(
         ),
     )
     monkeypatch.setattr(
-        cli_module,
+        registry,
         "OpenReviewConnector",
         lambda config: FixedConnector(SourceType.OPENREVIEW, count=3),
     )

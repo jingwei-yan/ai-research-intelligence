@@ -32,7 +32,7 @@ def test_report_weekly_cli_writes_report_file(monkeypatch, isolated_cwd) -> None
     with open(output, encoding="utf-8") as file:
         text = file.read()
     assert "AI 技术情报周报" in text
-    assert "## 本周高价值条目" in text
+    assert "## 本周先读" in text
 
 
 def test_report_ecosystem_cli_writes_report_file(monkeypatch, isolated_cwd) -> None:  # type: ignore[no-untyped-def]

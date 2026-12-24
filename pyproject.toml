@@ -1,7 +1,7 @@
 [project]
 name = "airi"
 version = "0.1.0"
-description = "Multi-source AI Research Intelligence System skeleton."
+description = "Collect, rank and report AI research from public sources."
 requires-python = ">=3.10"
 dependencies = [
     "pydantic>=2.0.0,<3.0.0",
@@ -22,6 +22,7 @@ dev = [
     "pytest>=8.0.0",
     "ruff>=0.4.0",
     "mypy>=1.0.0",
+    "types-PyYAML>=6.0",
 ]
 
 [project.scripts]
