@@ -1,11 +1,29 @@
 {
-  "company_blogs": {
-    "source": "company_blogs",
+  "github": {
+    "source": "github",
     "raw_count": 10,
     "normalized_count": 10,
     "error_count": 0,
     "errors": [],
-    "started_at": "2026-12-23T15:30:44.129367+00:00",
-    "completed_at": "2026-12-23T15:30:44.416529+00:00"
+    "started_at": "2026-12-25T15:28:41.422455+00:00",
+    "completed_at": "2026-12-25T15:28:42.039580+00:00"
+  },
+  "hackernews": {
+    "source": "hackernews",
+    "raw_count": 0,
+    "normalized_count": 0,
+    "error_count": 0,
+    "errors": [],
+    "started_at": "2026-12-25T15:28:42.039593+00:00",
+    "completed_at": "2026-12-25T15:28:43.989358+00:00"
+  },
+  "company_blogs": {
+    "source": "company_blogs",
+    "raw_count": 17,
+    "normalized_count": 17,
+    "error_count": 0,
+    "errors": [],
+    "started_at": "2026-12-25T15:28:43.989363+00:00",
+    "completed_at": "2026-12-25T15:28:44.338477+00:00"
   }
 }
