@@ -11,15 +11,7 @@ import typer
 
 from airi import __version__
 from airi.config import ConfigLoadError, load_app_config
-from airi.connectors import (
-    ArxivConnector,
-    CompanyBlogsConnector,
-    DevpostConnector,
-    FakeConnector,
-    GitHubConnector,
-    HackerNewsConnector,
-    OpenReviewConnector,
-)
+from airi.connectors import FakeConnector
 from airi.delivery import EmailConfigError, EmailDelivery, preview_without_credentials
 from airi.delivery.report import default_email_subject as _default_email_subject
 from airi.eval import DEFAULT_GOLD_PATH, RankingEvaluator
@@ -35,7 +27,7 @@ from airi.intelligence import (
 from airi.models import IntelligenceItem
 from airi.pipeline import FetchPipeline
 from airi.pipeline.fetch import FetchPipelineResult
-from airi.pipeline.sources import enabled_connectors
+from airi.pipeline.sources import connector_for, enabled_connectors
 from airi.rank import ItemRanker, ItemScorer, explain_score, summarize_top_items
 from airi.report import (
     AlertsReportGenerator,
@@ -209,38 +201,13 @@ def fetch_arxiv(
     days: int | None = typer.Option(None, "--days", min=1, help="Freshness window."),
 ) -> None:
     """Run the metadata-only arXiv fetch pipeline."""
-    try:
-        app_config = load_app_config()
-    except ConfigLoadError as exc:
-        typer.echo(str(exc), err=True)
-        raise typer.Exit(code=1) from exc
-
-    arxiv_config = next(
-        (
-            source_config
-            for source_config in app_config.sources.sources
-            if source_config.id == "arxiv"
-        ),
-        None,
+    _run_configured_single_source(
+        source_id="arxiv",
+        limit=limit,
+        no_save=no_save,
+        strict=strict,
+        days=days,
     )
-    if arxiv_config is None:
-        typer.echo("arxiv source config not found", err=True)
-        raise typer.Exit(code=1)
-    if days is not None:
-        arxiv_config = arxiv_config.model_copy(update={"freshness_days": days})
-
-    paths = StoragePaths.default()
-    pipeline = FetchPipeline(
-        connectors=[ArxivConnector(arxiv_config)],
-        state_store=StateStore(paths),
-    )
-    try:
-        result = pipeline.run(limit_per_source=limit, strict=strict, save=not no_save)
-    except RuntimeError as exc:
-        typer.echo(str(exc), err=True)
-        raise typer.Exit(code=1) from exc
-
-    _print_fetch_result(result)
 
 
 @fetch_app.command("github")
@@ -251,38 +218,13 @@ def fetch_github(
     days: int | None = typer.Option(None, "--days", min=1, help="Freshness window."),
 ) -> None:
     """Run the metadata-first GitHub repository fetch pipeline."""
-    try:
-        app_config = load_app_config()
-    except ConfigLoadError as exc:
-        typer.echo(str(exc), err=True)
-        raise typer.Exit(code=1) from exc
-
-    github_config = next(
-        (
-            source_config
-            for source_config in app_config.sources.sources
-            if source_config.id == "github"
-        ),
-        None,
+    _run_configured_single_source(
+        source_id="github",
+        limit=limit,
+        no_save=no_save,
+        strict=strict,
+        days=days,
     )
-    if github_config is None:
-        typer.echo("github source config not found", err=True)
-        raise typer.Exit(code=1)
-    if days is not None:
-        github_config = github_config.model_copy(update={"freshness_days": days})
-
-    paths = StoragePaths.default()
-    pipeline = FetchPipeline(
-        connectors=[GitHubConnector(github_config)],
-        state_store=StateStore(paths),
-    )
-    try:
-        result = pipeline.run(limit_per_source=limit, strict=strict, save=not no_save)
-    except RuntimeError as exc:
-        typer.echo(str(exc), err=True)
-        raise typer.Exit(code=1) from exc
-
-    _print_fetch_result(result)
 
 
 @fetch_app.command("hn")
@@ -295,7 +237,6 @@ def fetch_hn(
     """Run the metadata-only Hacker News fetch pipeline."""
     _run_configured_single_source(
         source_id="hackernews",
-        connector_factory=HackerNewsConnector,
         limit=limit,
         no_save=no_save,
         strict=strict,
@@ -313,7 +254,6 @@ def fetch_company(
     """Run the metadata-only company RSS/blog fetch pipeline."""
     _run_configured_single_source(
         source_id="company_blogs",
-        connector_factory=CompanyBlogsConnector,
         limit=limit,
         no_save=no_save,
         strict=strict,
@@ -331,7 +271,6 @@ def fetch_openreview(
     """Run the metadata-only OpenReview fetch pipeline."""
     _run_configured_single_source(
         source_id="openreview",
-        connector_factory=OpenReviewConnector,
         limit=limit,
         no_save=no_save,
         strict=strict,
@@ -347,70 +286,33 @@ def fetch_devpost(
     days: int | None = typer.Option(None, "--days", min=1, help="Days ahead."),
 ) -> None:
     """Run the metadata-only Devpost fetch pipeline."""
-    try:
-        app_config = load_app_config()
-    except ConfigLoadError as exc:
-        typer.echo(str(exc), err=True)
-        raise typer.Exit(code=1) from exc
-
-    devpost_config = next(
-        (
-            candidate
-            for candidate in app_config.sources.sources
-            if candidate.id == "devpost"
-        ),
-        None,
+    _run_configured_single_source(
+        source_id="devpost",
+        limit=limit,
+        no_save=no_save,
+        strict=strict,
+        days=days,
     )
-    if devpost_config is None:
-        typer.echo("devpost source config not found", err=True)
-        raise typer.Exit(code=1)
-    if days is not None:
-        devpost_config = devpost_config.model_copy(update={"days_ahead": days})
-
-    paths = StoragePaths.default()
-    pipeline = FetchPipeline(
-        connectors=[DevpostConnector(devpost_config)],
-        state_store=StateStore(paths),
-    )
-    try:
-        result = pipeline.run(limit_per_source=limit, strict=strict, save=not no_save)
-    except RuntimeError as exc:
-        typer.echo(str(exc), err=True)
-        raise typer.Exit(code=1) from exc
-
-    _print_fetch_result(result)
 
 
 def _run_configured_single_source(
     *,
     source_id: str,
-    connector_factory: object,
     limit: int | None,
     no_save: bool,
     strict: bool,
     days: int | None,
 ) -> None:
     try:
-        app_config = load_app_config()
+        sources = load_app_config().sources.sources
+        source = next((s for s in sources if s.id == source_id), None)
+        if source is None:
+            raise ConfigLoadError(f"{source_id} source config not found")
+        connector = connector_for(source, days=days)
     except ConfigLoadError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=1) from exc
 
-    source_config = next(
-        (
-            candidate
-            for candidate in app_config.sources.sources
-            if candidate.id == source_id
-        ),
-        None,
-    )
-    if source_config is None:
-        typer.echo(f"{source_id} source config not found", err=True)
-        raise typer.Exit(code=1)
-    if days is not None:
-        source_config = source_config.model_copy(update={"freshness_days": days})
-
-    connector = connector_factory(source_config)  # type: ignore[operator]
     paths = StoragePaths.default()
     pipeline = FetchPipeline(connectors=[connector], state_store=StateStore(paths))
     try:

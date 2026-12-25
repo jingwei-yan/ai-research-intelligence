@@ -10,6 +10,8 @@
 
 AIRI turns papers, open-source projects, research blogs and community discussions into a weekly Markdown digest. It highlights three items, groups the rest by category and keeps scoring details and evidence at the end. You can adjust topics and ranking weights in YAML. The pipeline runs without a model API key, database or persistent server.
 
+Use this repository for recurring reports and a running history of your research interests. The separately maintained AIRI Skill reuses the collection and ranking code for on-demand agent searches. It keeps no search history by default.
+
 **Two editions of the same 40 items**
 
 - [Generated report](docs/examples/weekly-auto.md) shows the actual output. Headings are in Chinese. Titles and excerpts retain their source language.
