@@ -5,8 +5,8 @@
     "normalized_count": 10,
     "error_count": 0,
     "errors": [],
-    "started_at": "2026-12-25T15:28:41.422455+00:00",
-    "completed_at": "2026-12-25T15:28:42.039580+00:00"
+    "started_at": "2026-12-27T15:04:24.422152+00:00",
+    "completed_at": "2026-12-27T15:04:25.113263+00:00"
   },
   "hackernews": {
     "source": "hackernews",
@@ -14,8 +14,8 @@
     "normalized_count": 0,
     "error_count": 0,
     "errors": [],
-    "started_at": "2026-12-25T15:28:42.039593+00:00",
-    "completed_at": "2026-12-25T15:28:43.989358+00:00"
+    "started_at": "2026-12-27T15:04:25.113282+00:00",
+    "completed_at": "2026-12-27T15:04:27.353521+00:00"
   },
   "company_blogs": {
     "source": "company_blogs",
@@ -23,7 +23,7 @@
     "normalized_count": 17,
     "error_count": 0,
     "errors": [],
-    "started_at": "2026-12-25T15:28:43.989363+00:00",
-    "completed_at": "2026-12-25T15:28:44.338477+00:00"
+    "started_at": "2026-12-27T15:04:27.353530+00:00",
+    "completed_at": "2026-12-27T15:04:28.073847+00:00"
   }
 }
