@@ -1312,12 +1312,12 @@
   "item_fe3644c7f370": {
     "item_id": "item_fe3644c7f370",
     "canonical_url": "https://openai.com/business/customer-stories/netomi-2026",
-    "content_fingerprint": "df1ff2430631f79fcc68a8a7d0d98619e3865e69d930fda19888fd2d18ce4a74",
+    "content_fingerprint": "5e3b7b9e79693d88f250e1727caea5753999c12c33b95487f6fdacd949f8b082",
     "title": "Netomi unlocks the agentic web for the enterprise",
     "source": "company_blogs",
     "first_seen_at": "2026-11-30T20:39:37.106703+00:00",
-    "last_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "seen_count": 3
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 4
   },
   "item_c4be4acbdf56": {
     "item_id": "item_c4be4acbdf56",
@@ -1362,22 +1362,22 @@
   "item_068cc7a26738": {
     "item_id": "item_068cc7a26738",
     "canonical_url": "https://openai.com/index/the-demand-for-frontier-intelligence",
-    "content_fingerprint": "e1dae6b793c57084cd85b000370c93ea9249f0e9a77a86b35ebdc8f5e78df91c",
+    "content_fingerprint": "c617b592a04dcbe82e4ccbc6d1f368d3822fdba90130747ec08ae2d0f14896b9",
     "title": "The demand for frontier intelligence",
     "source": "company_blogs",
     "first_seen_at": "2026-12-07T21:12:29.037656+00:00",
-    "last_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "seen_count": 2
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 3
   },
   "item_489cc5091471": {
     "item_id": "item_489cc5091471",
     "canonical_url": "https://openai.com/business/customer-stories/momentic",
-    "content_fingerprint": "f6c94338c0a3c0be8986f76da03b061469000eedc80c3604f0b0af1cef157c7d",
+    "content_fingerprint": "626324526eab46142bf5a3f05b2a20db9b81cd10c1d701fe97fce866f260e15f",
     "title": "Momentic builds software tests that adapt as products change",
     "source": "company_blogs",
     "first_seen_at": "2026-12-07T21:12:29.037656+00:00",
-    "last_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "seen_count": 2
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 3
   },
   "item_9f2ee3a072ab": {
     "item_id": "item_9f2ee3a072ab",
@@ -1386,8 +1386,8 @@
     "title": "Is insurance the answer?",
     "source": "company_blogs",
     "first_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
-    "seen_count": 2
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 3
   },
   "item_2e1551efe421": {
     "item_id": "item_2e1551efe421",
@@ -1396,8 +1396,8 @@
     "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
     "source": "company_blogs",
     "first_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
-    "seen_count": 2
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 3
   },
   "item_aecad1e813d1": {
     "item_id": "item_aecad1e813d1",
@@ -1406,8 +1406,8 @@
     "title": "Introducing GPT‑6.3 Astra",
     "source": "company_blogs",
     "first_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
-    "seen_count": 2
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 3
   },
   "item_3ee1fd4aa354": {
     "item_id": "item_3ee1fd4aa354",
@@ -1416,8 +1416,8 @@
     "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
     "source": "company_blogs",
     "first_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
-    "seen_count": 2
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 3
   },
   "item_fbd388d5079c": {
     "item_id": "item_fbd388d5079c",
@@ -1426,8 +1426,8 @@
     "title": "Millennium expands access to OpenAI models and expertise",
     "source": "company_blogs",
     "first_seen_at": "2026-12-15T04:16:35.208705+00:00",
-    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
-    "seen_count": 2
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 3
   },
   "item_c8a54307b0ba": {
     "item_id": "item_c8a54307b0ba",
@@ -1436,8 +1436,8 @@
     "title": "GPT-Ada helps physicists make progress on decades-old problems",
     "source": "company_blogs",
     "first_seen_at": "2026-12-21T17:25:43.745495+00:00",
-    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
-    "seen_count": 1
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 2
   },
   "item_20f0c07c5846": {
     "item_id": "item_20f0c07c5846",
@@ -1446,8 +1446,8 @@
     "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
     "source": "company_blogs",
     "first_seen_at": "2026-12-21T17:25:43.745495+00:00",
-    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
-    "seen_count": 1
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 2
   },
   "item_4c0e2170585a": {
     "item_id": "item_4c0e2170585a",
@@ -1456,8 +1456,8 @@
     "title": "From better models to faster inference with Etched",
     "source": "company_blogs",
     "first_seen_at": "2026-12-21T17:25:43.745495+00:00",
-    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
-    "seen_count": 1
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 2
   },
   "item_b42368bdec4b": {
     "item_id": "item_b42368bdec4b",
@@ -1466,8 +1466,8 @@
     "title": "How Deutsche Telekom turns conversation into connection",
     "source": "company_blogs",
     "first_seen_at": "2026-12-21T17:25:43.745495+00:00",
-    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
-    "seen_count": 1
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 2
   },
   "item_f137fac43fc5": {
     "item_id": "item_f137fac43fc5",
@@ -1476,7 +1476,257 @@
     "title": "AI use is accelerating. So is the gap between companies.",
     "source": "company_blogs",
     "first_seen_at": "2026-12-21T17:25:43.745495+00:00",
-    "last_seen_at": "2026-12-21T17:25:43.745495+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 2
+  },
+  "item_811a13ac0707": {
+    "item_id": "item_811a13ac0707",
+    "canonical_url": "https://github.com/imagine-art/CreativeWorkshop-for-Agents",
+    "content_fingerprint": "2f075ca5a26b18ee925c977e0661555da852e61218db8d80295994c963662304",
+    "title": "imagine-art/CreativeWorkshop-for-Agents",
+    "source": "github",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_9d04cc0276cb": {
+    "item_id": "item_9d04cc0276cb",
+    "canonical_url": "https://github.com/kortix-ai/CompanyOS",
+    "content_fingerprint": "c82515c7d13f207c849a683b7b9a8688eefaabc3d51a26837ad41ee1ebe08fa0",
+    "title": "kortix-ai/CompanyOS",
+    "source": "github",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_08beec5302eb": {
+    "item_id": "item_08beec5302eb",
+    "canonical_url": "https://github.com/rlaope/oh-my-hermes",
+    "content_fingerprint": "22494a687ae0b088d127ad674a93eebe99effa5f22a692e79d359fcd4aecb5a7",
+    "title": "rlaope/oh-my-hermes",
+    "source": "github",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_30bae5b6cbe3": {
+    "item_id": "item_30bae5b6cbe3",
+    "canonical_url": "https://arxiv.org/abs/2612.41450v1",
+    "content_fingerprint": "2a90dacb75af940456a4853b4d8c237f6a1868ae6c4611933f943125338fd805",
+    "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+    "source": "arxiv",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_9a452578e96c": {
+    "item_id": "item_9a452578e96c",
+    "canonical_url": "https://github.com/manaflow-ai/cmux",
+    "content_fingerprint": "d0c5b1a82b9758bf44c0b0d7c1c893247726a52d6ec07705cc0d2bd32b7c3473",
+    "title": "manaflow-ai/cmux",
+    "source": "github",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_18d99451ef92": {
+    "item_id": "item_18d99451ef92",
+    "canonical_url": "https://github.com/CherryHQ/cherry-studio",
+    "content_fingerprint": "72e69b1414771cb4df66b4d7d710770904cc941617eabe01addc042a9dc56911",
+    "title": "CherryHQ/cherry-studio",
+    "source": "github",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_982c0d0720af": {
+    "item_id": "item_982c0d0720af",
+    "canonical_url": "https://github.com/scenario-labs/skills",
+    "content_fingerprint": "16a686890d3858bd678401348636518dd13fb060c66a601abe7664fb378e670a",
+    "title": "scenario-labs/skills",
+    "source": "github",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_1d0c77ce4ec4": {
+    "item_id": "item_1d0c77ce4ec4",
+    "canonical_url": "https://arxiv.org/abs/2612.40743v1",
+    "content_fingerprint": "faf9ac88a9a9aa411f35c55f0af03bee9a42529197436aa0d6523e23d35d8906",
+    "title": "Authorization-Preserving Context for AI Agents",
+    "source": "arxiv",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_36085c653257": {
+    "item_id": "item_36085c653257",
+    "canonical_url": "https://arxiv.org/abs/2612.41317v1",
+    "content_fingerprint": "dbc0534f4774c0a9bf851b7ede2a4fead35f842fcf8e3b3e51d9498e0fb33164",
+    "title": "When Can a Disconnected Agent Act? Budgeted Policy Leases and Safe Abstention Under Stale State",
+    "source": "arxiv",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_3eb00dd20655": {
+    "item_id": "item_3eb00dd20655",
+    "canonical_url": "https://github.com/conorbronsdon/avoid-ai-writing",
+    "content_fingerprint": "221bfda693e84362748172658138d9daf0672375271056b86142a90fe3fc94a7",
+    "title": "conorbronsdon/avoid-ai-writing",
+    "source": "github",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_7ead8a0f1469": {
+    "item_id": "item_7ead8a0f1469",
+    "canonical_url": "https://github.com/NousResearch/hermes-agent",
+    "content_fingerprint": "b9c611bb95a989cb2cf696751bd24e81c9e78f3560e7edb45e7deee579b412df",
+    "title": "NousResearch/hermes-agent",
+    "source": "github",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_09ee5a05fceb": {
+    "item_id": "item_09ee5a05fceb",
+    "canonical_url": "https://github.com/unslothai/unsloth",
+    "content_fingerprint": "8008682641aa3e4e1b2def87495db38af078d07ac8f761e468fefc89ee537af1",
+    "title": "unslothai/unsloth",
+    "source": "github",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_869d92756101": {
+    "item_id": "item_869d92756101",
+    "canonical_url": "https://arxiv.org/abs/2612.41280v1",
+    "content_fingerprint": "c5d658442b39f767a25e2857bda1612cbe24e987ec52b70a66c65dbfda4fa275",
+    "title": "Shrinking the Exposure Envelope: Headless Data Mediation for Agentic Access in the Post-Quantum Era",
+    "source": "arxiv",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_78690c89d2e2": {
+    "item_id": "item_78690c89d2e2",
+    "canonical_url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+    "content_fingerprint": "73e4230684a450224ffcb06b6d9c7364f485b79a00c025b40fa210a95261b9d5",
+    "title": "A Sonnet for Another Machine",
+    "source": "company_blogs",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_3031fe75ea17": {
+    "item_id": "item_3031fe75ea17",
+    "canonical_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+    "content_fingerprint": "b0a926aa815c8ac081da40545381d4044ff001870c079cd8b3c10c9a411cca6f",
+    "title": "Bringing real-time security oversight to AI agents",
+    "source": "company_blogs",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_61034cd67840": {
+    "item_id": "item_61034cd67840",
+    "canonical_url": "https://arxiv.org/abs/2612.41292v1",
+    "content_fingerprint": "ef0bdec79a6fa4455adc76dbb56d8b1eb252ebbeb6fba394e85a589d98406aed",
+    "title": "Beyond target-score optimization: safety-gated recursive self-improvement of clinical AI agents",
+    "source": "arxiv",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_458c922337b2": {
+    "item_id": "item_458c922337b2",
+    "canonical_url": "https://arxiv.org/abs/2612.41096v1",
+    "content_fingerprint": "a55a0640e76f256426c988ea3314e3bfb8691e825ae09ab75f42421aebd1fac2",
+    "title": "The Last Line of Code! Reconstituting the Role of Software Engineers in Agentic Coding",
+    "source": "arxiv",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_a95ad7f7daa3": {
+    "item_id": "item_a95ad7f7daa3",
+    "canonical_url": "https://arxiv.org/abs/2612.40764v1",
+    "content_fingerprint": "633c0caf6e11feea73127374ec99dd0e47470a25cdd1ad1480410773585c61d9",
+    "title": "Can Data Flows Be Tracked and Governed Across Systems? Towards an Interoperable Data Flow Protocol for Digital Public Infrastructures, Distributed Systems and AI Agents",
+    "source": "arxiv",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_e7a0b49a6cad": {
+    "item_id": "item_e7a0b49a6cad",
+    "canonical_url": "https://arxiv.org/abs/2612.40713v1",
+    "content_fingerprint": "3c4b19fd35d0b1a7c0d460f5d5eb00a22cb98724a2ec945b59aa78c4eb646b49",
+    "title": "Rill: Reclaiming Memory from Live Agent MicroVMs",
+    "source": "arxiv",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_5619e0ecddbd": {
+    "item_id": "item_5619e0ecddbd",
+    "canonical_url": "https://github.com/openbot-hub/openbot",
+    "content_fingerprint": "bb2f7c545771414226849a09865bcd335a3e938f2569fb2a966099dd7888f9d8",
+    "title": "openbot-hub/openbot",
+    "source": "github",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_3bba312ac59d": {
+    "item_id": "item_3bba312ac59d",
+    "canonical_url": "https://arxiv.org/abs/2612.41408v1",
+    "content_fingerprint": "de7dd458466bdd1b6e7a83d764859e7ed731d7110b622bbec4fe3b90996a8ccc",
+    "title": "Finite Groups have no Nontrivial Periodic Automorphism Towers",
+    "source": "arxiv",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_8bdd70caed8f": {
+    "item_id": "item_8bdd70caed8f",
+    "canonical_url": "https://arxiv.org/abs/2612.41029v1",
+    "content_fingerprint": "1913d3b17759561490f4e3f9d2de888adde915c8b9a81167e7ace630b2e11fb1",
+    "title": "Personal AI Agents in Ride-Hailing Markets: Alignment, Autonomy, and the Price of Anarchy",
+    "source": "arxiv",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_86a17b82aeba": {
+    "item_id": "item_86a17b82aeba",
+    "canonical_url": "https://fastapi.tiangolo.com/tutorial/mcp",
+    "content_fingerprint": "ff6e9ddbd1e22bd4603a2e972850acf3c7b3c4a016b0f6e30d05f1035eba3b0d",
+    "title": "FastAPI now supports MCP (powered by FastMCP)",
+    "source": "hackernews",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_5a29bf6c7d42": {
+    "item_id": "item_5a29bf6c7d42",
+    "canonical_url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+    "content_fingerprint": "652d63e71c140c0dbb08fb38da7c5c105d18e1924189aed6081ec7953ac6e181",
+    "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+    "source": "company_blogs",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "seen_count": 1
+  },
+  "item_37ce4f70102e": {
+    "item_id": "item_37ce4f70102e",
+    "canonical_url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
+    "content_fingerprint": "a8105fb628fbde8e212f25142d6374a4f6059d469c03b6f05d9a2f20e593214e",
+    "title": "Gemini Decision 2: A frontier decision model",
+    "source": "company_blogs",
+    "first_seen_at": "2026-12-28T18:20:38.292282+00:00",
+    "last_seen_at": "2026-12-28T18:20:38.292282+00:00",
     "seen_count": 1
   }
 }
