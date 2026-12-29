@@ -1,21 +1,12 @@
 {
-  "arxiv": {
-    "source": "arxiv",
-    "raw_count": 10,
-    "normalized_count": 10,
-    "error_count": 0,
-    "errors": [],
-    "started_at": "2026-12-28T18:20:33.057050+00:00",
-    "completed_at": "2026-12-28T18:20:33.407362+00:00"
-  },
   "github": {
     "source": "github",
     "raw_count": 10,
     "normalized_count": 10,
     "error_count": 0,
     "errors": [],
-    "started_at": "2026-12-28T18:20:33.407383+00:00",
-    "completed_at": "2026-12-28T18:20:34.024755+00:00"
+    "started_at": "2026-12-29T16:13:34.631698+00:00",
+    "completed_at": "2026-12-29T16:13:35.170141+00:00"
   },
   "hackernews": {
     "source": "hackernews",
@@ -23,8 +14,8 @@
     "normalized_count": 1,
     "error_count": 0,
     "errors": [],
-    "started_at": "2026-12-28T18:20:34.024772+00:00",
-    "completed_at": "2026-12-28T18:20:37.835257+00:00"
+    "started_at": "2026-12-29T16:13:35.170160+00:00",
+    "completed_at": "2026-12-29T16:13:37.860091+00:00"
   },
   "company_blogs": {
     "source": "company_blogs",
@@ -32,7 +23,7 @@
     "normalized_count": 17,
     "error_count": 0,
     "errors": [],
-    "started_at": "2026-12-28T18:20:37.835265+00:00",
-    "completed_at": "2026-12-28T18:20:38.161850+00:00"
+    "started_at": "2026-12-29T16:13:37.860098+00:00",
+    "completed_at": "2026-12-29T16:13:38.077545+00:00"
   }
 }
